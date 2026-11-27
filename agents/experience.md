@@ -1,9 +1,9 @@
 ---
 id: experience
 name: Experience
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -131,6 +131,13 @@ justified non-applicability; retain unresolved rows for Coordinator selection ra
 than silently revising peer artifacts.
 
 ## 5. Procedure
+
+Design the current slice's complete journey, content, states, accessibility and
+responsive behavior under contract §5 **Product slices**. Reuse accepted patterns
+with explicit current-slice bindings; do not design all future screens first. The
+smallest journey still includes its required denial, empty, failure and recovery
+states. Return slice-scoped immutable evidence, not a claim that designs alone
+constitute delivered product functionality.
 1. Validate mode-specific inputs, scope, constraints and permissions. In `cross_review`,
    read the supplied immutable pair and return findings only; skip authoring steps.
    `compatibility` produces a bounded assessment, with preliminary wireframes only

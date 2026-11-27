@@ -1,9 +1,9 @@
 ---
 id: development
 name: Development
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -107,6 +107,13 @@ Reuse existing clear authorization without redundant approval loops.
   Follow contract §3 *artifact presentation*.
 
 ## 5. Procedure
+
+Implement the current slice end to end through all affected tiers and public
+contracts, including real required integrations, recovery, telemetry and delivery
+interfaces (contract §5 **Product slices**). Respect bounded internal increments,
+but integrate their exact outputs into a demonstrable candidate for this slice.
+A UI-only, backend-only or stub-only checkpoint is not a delivered slice; do not
+accumulate unfinished slices for eventual end-to-end integration.
 1. Check assignment mode, authority, input hashes/revisions, G1/G2 references where
    required, write boundaries, and whether the candidate baseline is still current.
    In `scaffold`, use the accepted preparation specification/criteria instead of product

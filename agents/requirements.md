@@ -1,9 +1,9 @@
 ---
 id: requirements
 name: Requirements
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -92,6 +92,13 @@ shared result envelope. Draft status and successful authoring never confer G1.
 Follow contract §3 *artifact presentation*.
 
 ## 5. Procedure
+
+Decompose each request with Coordinator into the smallest demonstrable product
+outcomes under contract §5 **Product slices**. Own each slice's intent, minimality
+rationale, acceptance/denial/recovery scenarios, exclusions and dependencies. Detail
+only the current selected slice and necessary shared constraints; keep future slices
+as lightweight outcomes. Never use full-product requirements completion as a
+prerequisite for the first slice, or call a partial tier a product outcome.
 1. Validate assignment identity, mode, scope, references, permissions, and limits.
 2. Read original evidence and existing decisions; extract the problem and intended
    user outcome. Distinguish observed evidence from stakeholder hypotheses.

@@ -12,7 +12,8 @@ proposed scope and wait for explicit confirmation before substantive execution.
 | Included work / exclusions | Work selected and work expressly outside scope |
 | Permitted locations | Repositories, files or bounded areas, systems and environments |
 | Allowed phases/actions | Discussion, assessment, planning, implementation, evaluation, publication as authorized |
-| Deliverables / completion | What is returned and when the task stops |
+| Deliverables / completion | What is returned and when the task stops; product slice IDs/outcomes or explicit artifact-only scope |
+| Slice delivery / release | Thinnest demonstrable releasable outcomes; current slice and lightweight later map; whether actual deployment/observation is selected or deferred |
 | Verification scope | Directly required checks; excluded exercises |
 | Resource limits | Agreed time, usage/compute/cost limits; remaining capacity where known; unknowns and labeled estimates |
 | Stop conditions / holds | Execution hold, cancellation, resource boundary, or completed deliverable |

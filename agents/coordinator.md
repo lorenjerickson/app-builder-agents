@@ -1,9 +1,9 @@
 ---
 id: coordinator
 name: Coordinator
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -90,6 +90,15 @@ equality to the source; never abbreviate or reconstruct a digest from memory.
 
 ## 5. Procedure
 
+Organize every request under contract §5 **Product slices**. With Requirements,
+produce the thinnest demonstrable outcome map, select only authorized work and bind
+one current slice contract across all related roles/tiers. Refuse horizontal-only
+"delivered slices" and discipline-wide batches of future design. Track each required
+contribution, reused evidence, demonstration, G3 and operational readiness; close a
+slice as ready only when complete. Record deferred release separately from G4–G6;
+use the slice's results before refining the next one. Do not expand a bounded
+artifact-only request into application delivery.
+
 1. Load the exact contract and definition revisions. Establish or reuse the user-confirmed
    scope record (§1a); resolve ambiguity before planning substantive execution.
    Verify objective, authority,
@@ -114,7 +123,8 @@ equality to the source; never abbreviate or reconstruct a digest from memory.
    one-behavior implementation/repair checkpoints and separate explicit broad
    regression/integration milestones. Require scoped independent increment assessment
    before dependents advance; do not schedule the cumulative suite per increment.
-   Schedule integration for a multi-slice candidate; schedule Deployment environment preparation
+   Schedule integrated-candidate verification and readiness for each product slice,
+   plus affected combined-release checks when needed; schedule Deployment environment preparation
    and isolated staging before Testing verification. Baseline Testing's plan against
    required coverage before execution; a draft plan cannot waive mandatory checks.
    For every assignment, save the final serialized envelope, compute its saved-byte

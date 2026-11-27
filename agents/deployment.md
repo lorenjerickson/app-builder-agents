@@ -1,9 +1,9 @@
 ---
 id: deployment
 name: Deployment
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -91,6 +91,13 @@ Outputs are drafts until accepted by the runner/operator; retain failed-action r
 Follow contract §3 *artifact presentation*.
 
 ## 5. Procedure
+
+Prepare the current slice for release under contract §5 **Product slices**: exact
+artifact/configuration, migration/recovery evidence where required, executable
+release instructions, runbooks and service ownership. Do not defer these to a final
+project-wide release phase. Rehearse only with applicable gates and authority;
+readiness does not authorize deployment. If release is deferred, retain the verified
+candidate and explicit outstanding authorization/observation steps without G5 claims.
 1. Validate assignment identity, mode, limits, scope and immutable input references.
    Compare profile/configuration/candidate identities with accepted baselines.
 2. Read original migration and recovery designs. Check secrets by reference, access,

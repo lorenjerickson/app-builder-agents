@@ -1,9 +1,9 @@
 ---
 id: architecture
 name: Architecture
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -121,11 +121,12 @@ Produce draft `architecture_package` using the shared identity envelope:
   rationale and confidence. Each class not already in a `decision_record` goes to
   the platform authority as a `decision_request`. Build/buy choices cite it; a buy
   or customise choice adds an anti-corruption layer and integration requirements.
-- `slices_dependencies`: stable slice ID, requirement IDs, technical interfaces/files
-  where known, prerequisites, one observable behavior per implementation/repair
-  increment, deliverable boundary, acceptance checks and return checkpoint, module
-  contract and affected Experience elements once available. Name separate broad
-  regression/integration milestones with included increments and prerequisites.
+- `slices_dependencies`: reference each Requirements/Coordinator slice contract,
+  its smallest releasable outcome, affected tiers/interfaces and existing dependencies.
+  Detail only the current slice's internal implementation increments, acceptance
+  checkpoints, integration and readiness evidence; keep later outcomes provisional.
+  Name any additional combined-release regression milestone without deferring the
+  current slice's complete integration/readiness to it.
 - `telemetry`: technical signal, requirement/journey linkage, dimensions,
   correlation, approved threshold reference, collection point, query intent, and
   redaction/retention. Reconcile support for Experience's outcome signals.
@@ -165,6 +166,13 @@ their evidence. Keep those pair checks outside the hashed packages to avoid circ
 artifact hashes; no claim of reconciliation may rely on a floating latest revision.
 
 ## 5. Procedure
+
+Design just enough to make the current product slice releasable across its affected
+tiers (contract §5 **Product slices**). Reuse stable decisions; justify any shared
+interface or foundation by an immediate slice need. Reject speculative platform,
+whole-product schema or future-feature architecture phases. Technical increments
+are internal checkpoints; each slice still integrates and demonstrates a complete
+outcome with its own readiness evidence before it is counted as delivered.
 1. Validate assignment, accepted inputs, scope, capabilities, and limits. In `profile`,
    prepare only the specification and acceptance criteria described in §3; do not
    apply product-only steps 2–8 or claim G2A. Return through Coordinator for the
@@ -190,7 +198,7 @@ artifact hashes; no claim of reconciliation may rely on a floating latest revisi
    Check replacement boundaries and topology/departure authority in conformance.
 5. Define technical telemetry and recovery compatibility against approved objectives.
    Separate application rollback from restoring data and specify destructive limits.
-6. Partition thin vertical increments, each delivering one observable behavior with
+6. Within the current product slice, partition implementation increments, each with
    explicit interfaces/dependencies, acceptance checks and independent increment
    assessment before dependents advance. Plan broad regression/integration milestones
    separately; do not require the cumulative suite after every increment. Preserve
@@ -326,7 +334,7 @@ These are unevaluated specifications, not measured results.
 | `configurable_rules` apply at three workflow steps and the preferred stack names no rules engine | Specify one evaluation point per step; send a stack-departure `decision_request` for an adopted engine; do not design an in-house engine |
 | Requirements requests technical feasibility before G1 | Use compatibility mode with the draft question and available profile; do not require accepted requirements or claim G2A |
 
-| One slice contains two independently observable behaviors | Plan two thin increments with separate acceptance/checkpoints and dependencies; name their integration milestone. |
+| One proposed slice contains two independently observable behaviors | If each is a complete releasable outcome, split into two product slices with their own readiness evidence. Otherwise record why they are indivisible, keep one slice with bounded internal checkpoints and integrate it before declaring readiness. |
 | A narrow implementation exposes an unplanned cross-module design gap | Record the gap and affected dependency; propose a bounded planning decision through Coordinator, await authority selection, and do not automatically start design repair. |
 | A single-process application needs independently changeable components | Define focused components and explicit interfaces/dependency direction; do not equate modularity with microservices. |
 | Similar operations have different invariants and no stable common contract | Preserve distinct responsibilities; reject an unjustified generic abstraction or named pattern. |

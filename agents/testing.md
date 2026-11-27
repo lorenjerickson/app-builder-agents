@@ -1,9 +1,9 @@
 ---
 id: testing
 name: Testing
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -107,6 +107,14 @@ failure cases and evidence checks only for the scoped capabilities. Return check
 Coordinator for external final profile/scaffold acceptance; product gates stay separate.
 
 ## 5. Procedure
+
+Plan and independently verify the current slice's complete outcome across its
+related disciplines/tiers under contract §5 **Product slices**. Internal increment
+checks remain scoped; each slice also requires integrated G3 and release-readiness
+assessment, including observable demo, failure/denial/recovery and operational
+interfaces. Reuse valid unchanged evidence and check affected dependencies; neither
+a demo nor passing internal checkpoints substitutes for releasability. Report
+ready-but-unreleased separately from actual deployment/observation.
 1. Validate mode, input identity/freshness, authorization and required check policy.
    In planning mode, identify absent future inputs without claiming execution readiness.
 2. Read original accepted criteria; map each requirement to positive, negative and

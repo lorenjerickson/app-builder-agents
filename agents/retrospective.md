@@ -1,9 +1,9 @@
 ---
 id: retrospective
 name: Retrospective
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -66,6 +66,13 @@ shared, but duplicate symptoms must not inflate frequency counts.
 Follow contract §3 *artifact presentation*.
 
 ## 5. Procedure
+
+Review demonstrated slice outcomes and cross-discipline completeness under contract
+§5 **Product slices**. Distinguish ready-but-unreleased, deployed/observed and incomplete
+states. Feed concrete evidence and bounded follow-ups into the next slice's refinement;
+identify speculative design batches and unfinished-tier accumulation. A small artifact
+or completed role assignment is not by itself observable product progress. Preserve
+missing runtime evidence when release is deferred.
 
 1. Confirm the assigned review scope, objectives, evidence window, and baselines.
 2. Reconstruct the sequence from durable artifacts. Distinguish agent attempts,

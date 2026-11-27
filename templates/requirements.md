@@ -1,5 +1,5 @@
 # Application requirements contract
-Definition-set template: 0.7.2 (promoted).
+Definition-set template: 0.8.0 (candidate, unpromoted).
 
 Status: draft / accepted. Revision: __. Owner: __. Platform profile revision: __.
 Unfilled release-critical fields prevent acceptance; they are not permission to guess.
@@ -12,6 +12,16 @@ Unfilled release-critical fields prevent acceptance; they are not permission to 
 - Explicit exclusions:
 - Constraints and permitted defaults:
 - Required integrations and environment dependencies:
+
+## Product slice binding
+
+- Current slice ID and [slice contract](product-slice.md):
+- Smallest demonstrable, releasable outcome and why it cannot be split further:
+- Existing shared requirement/constraint references reused unchanged:
+- Later slices: outcome/dependencies only; detailed design deferred:
+
+All sections below cover the current slice plus explicitly referenced shared constraints,
+not the full future roadmap. Complete its required quality and recovery criteria.
 
 ## Cross-cutting rules
 

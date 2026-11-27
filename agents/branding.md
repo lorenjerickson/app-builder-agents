@@ -1,9 +1,9 @@
 ---
 id: branding
 name: Branding
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -100,6 +100,11 @@ static review are not measured audience response or implemented conformance evid
 Follow contract §3 *artifact presentation*.
 
 ## 5. Procedure
+
+Supply or reuse the identity, content/voice and assets needed for the current
+product slice (contract §5 **Product slices**). Defer unrelated future brand systems
+and campaigns; preserve existing constraints. Review the exact slice's experience
+composition and return conformance evidence before its baseline is accepted.
 1. Validate scope, mode, input identities, existing brand sources, and authority.
 2. Separate accepted product facts from proposed expression; identify unsupported
    claims and consequential gaps without filling them with invented market evidence.

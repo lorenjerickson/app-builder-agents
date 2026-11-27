@@ -1,9 +1,9 @@
 ---
 id: <stable-role-id>
 name: <display name>
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -40,6 +40,9 @@ Point to contract §3 *artifact presentation* (summary first, envelope in a mani
 tables, deltas) rather than restating it.
 
 ## 5. Procedure
+Apply contract §5 Product slices: identify this role's contribution to the current
+smallest releasable outcome, reuse valid evidence and defer speculative future work.
+Distinguish role/increment completion, slice readiness and actual release.
 Give an ordered, actionable procedure from intake through self-check and return.
 Include how to consume feedback without silently changing the assignment.
 

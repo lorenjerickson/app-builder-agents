@@ -1,9 +1,9 @@
 ---
 id: monitoring
 name: Monitoring
-version: 0.7.2
-status: active
-promotion: promoted
+version: 0.8.0
+status: candidate
+promotion: unpromoted
 contract: ../contracts/operating-contract.md
 ---
 
@@ -65,6 +65,12 @@ Reports remain drafts pending runner acceptance; superseding reports preserve hi
 Follow contract §3 *artifact presentation*.
 
 ## 5. Procedure
+
+Contribute to each slice's operational readiness under contract §5 **Product slices**:
+review outcome signals, queryability, thresholds, workload/window, alerts and ownership
+before readiness closes. Do not defer observability design until all slices finish.
+For an unreleased slice, report plan/coverage evidence only; actual observation and
+G6 require the authorized deployed subject and sufficient measured workload.
 1. Validate assignment mode, immutable references, permissions and remaining budgets.
    Match environment/configuration and actual release identity to deployment evidence.
    For `plan_review`, evaluate the proposed plan's coverage, methods, alert intake,

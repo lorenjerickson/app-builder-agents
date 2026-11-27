@@ -1,9 +1,9 @@
 # Shared operating contract
 
-Version: 0.7.2. Status: active, promoted definition set; not a deployed runtime.
-Promoted by Loren on 2026-10-30. New runs bind immutable v0.7.2;
-existing runs retain their pins. Rollback reference: v0.7.1.
-Publication authority and evidence: [promotion record](../docs/promotion-0.7.2.md).
+Version: 0.8.0. Status: candidate, unpromoted; not a deployed runtime.
+P68 introduces product-slice delivery. Active release remains immutable v0.7.2;
+existing runs retain their pins. No publication or promotion is implied.
+Prior release evidence: [promotion record](../docs/promotion-0.7.2.md).
 
 ## 1. Purpose, roles, and precedence
 
@@ -329,6 +329,8 @@ optional. Lists may be empty only when meaningful and explained.
 `required_gate_refs`, `allowed_tools`, `write_scope`, `authorization_refs`, `limits`, `acceptance_checks`.
 `limits` includes maximum elapsed time, cost/compute, and remaining task/run attempts.
 
+Product-delivery assignments bind the slice ID, its contract and discipline/tier
+contribution; planned future slice IDs alone cannot authorize their detailed work.
 Implementation/repair assignments also identify one observable behavior, its increment
 ID, acceptance checks, dependency/module contract, and return checkpoint. Integration
 assignments name the explicit milestone and exact included increments. Verification
@@ -423,9 +425,71 @@ justify a new task but still consumes the run budget; remediation of the same fa
 work retains its already charged attempts and remaining task limits across task IDs. New authority is required
 to extend exhausted budgets. Semantic conflicts go to a decision, not repeated retry.
 
+### Product slices: the unit of delivery
+
+A **slice** is the thinnest complete delivery of product functionality that produces
+one demonstrable, observable user or operator outcome and leaves a releasable
+product. It spans every related discipline and every application tier needed for
+that outcome: intent, brand/content, experience/accessibility, architecture, data,
+interfaces, implementation, verification, delivery/recovery and operational readiness.
+A screen, schema, API, design package or technical foundation alone is not a completed
+product slice. Do not add irrelevant tiers or invent a UI for an API-only product;
+record why a discipline/tier is unaffected and reuse valid accepted evidence.
+
+Coordinator and Requirements decompose every incoming request into the smallest
+such outcome(s) within confirmed scope, before detailed design. Test each proposed
+boundary: if a smaller outcome can be demonstrated and left releasable without
+missing behavior, safeguards or operational support, split it again. If it cannot,
+record the concrete dependency that makes it indivisible. Reduce breadth, never
+security, accessibility, failure/recovery completeness or required quality. Dependencies
+may use already delivered slices; a future slice cannot supply a missing essential
+part of one claimed complete. Internal tasks/spikes may support a slice but do not
+count as delivered functionality. For an explicitly analysis-, design- or definition-only
+request, record the bounded artifact outcome and any proposed product slices without
+claiming product delivery or inferring permission to build or deploy.
+
+Keep only a lightweight ordered outcome/dependency map for later slices. Fully refine,
+design, build and verify the next selected slice; do not batch all requirements,
+architecture, branding or screens ahead of delivery. Before the next slice, demonstrate
+this outcome, record readiness or blockers and use observed feedback to refine the
+remaining map. Reuse stable shared decisions and artifacts by exact reference.
+Necessary shared design is limited to evidence-backed constraints/interfaces needed
+to make the current slice safe and releasable; state the immediate need and defer
+speculative generalization. No portfolio-wide schema, comprehensive future screen
+set, framework or platform phase may be imposed merely for anticipated later work.
+
+Record the **slice contract** in existing requirements/manifest artifacts using
+[the slice template](../templates/product-slice.md): stable ID, outcome/demo,
+minimality rationale, requirements and exclusions, dependencies, affected disciplines
+and tiers with owners/evidence, exact candidate, and readiness/release disposition.
+All downstream assignments bind that slice ID and baseline. Requirements owns intent;
+Coordinator owns sequencing and the cross-discipline completeness record; specialists
+own their evidence. Slice selection and finer decomposition do not expand authority.
+
+Apply G1 and G2 to the current slice's complete requirements/design plus referenced
+shared constraints, not to every future feature. Each slice must reach its own exact
+integrated-candidate G3 and independent readiness evidence needed for G4: deployment
+and configuration instructions, required migration/recovery checks, usable operator
+handoff, and implemented/queryable telemetry with observation criteria. Monitoring
+reviews operational coverage before readiness closes; unexecuted mandatory readiness
+checks keep the slice incomplete. A demo with mocked essential dependencies alone
+does not establish releasability. Integration cannot be postponed to a final batch
+of otherwise incomplete slices. Additional combined-release regression may still be
+required; use affected-scope checks and valid unchanged evidence, never waive coverage.
+
+Record `ready_for_release` only when complete discipline/tier coverage, demonstration,
+G3 and all technical/operational readiness predicates for G4 are evidenced. This is
+not release permission: if authority withholds release, record `release_deferred`;
+G4 authorization and actual G5/G6 remain pending, never passed or not-applicable merely
+because deployment is deferred. Actual release still needs G4, then G5 and G6 under
+their existing criteria; G7 reviews the actual scope including deferral and limitations.
+A run selecting actual deployed/observed delivery cannot close successfully at readiness.
+A ready, deliberately unreleased slice can feed the next selected slice; retain exact
+candidate and readiness evidence and revalidate affected assumptions before later release.
+
 ### Increment checkpoints and remediation selection
 
-Architecture plans thin vertical increments, each with one observable behavior,
+Within a product slice, Architecture plans bounded implementation increments, each with one observable behavior,
 explicit acceptance checks, module/interface contract and dependencies. Development
 implements or repairs one such increment per assignment and returns at its checkpoint.
 Testing independently assesses the changed behavior, module contract, denial and
@@ -435,7 +499,9 @@ for that scope remain mandatory. Broad regression and integration are separately
 planned milestones with explicit scope and prerequisites; integrated-candidate G3
 remains mandatory before release. An increment pass establishes only the recorded
 increment checkpoint, never G3. It needs an exact scoped candidate and suitable
-isolated setup, not a future fully integrated release candidate.
+isolated setup, not a future fully integrated release candidate. These are internal
+checkpoints, not delivered slices. Their passing results cannot replace the current
+slice's integrated G3 and complete release-readiness evidence.
 
 Unexpected coupling or a design gap becomes a durable backlog finding and blocks
 the dependent increment. Coordinator proposes an Architecture planning decision;
@@ -620,15 +686,18 @@ flowchart LR
     S --> I[Testing increment assessment]
     I -->|Pass enables planned dependents| D
     I -->|Reject or coupling| F
-    I -->|Planned integration milestone| V[Development integrated candidate]
+    I -->|Current slice integration milestone| V[Development integrated candidate]
     V --> T[Testing integrated G3]
     T -->|Reject| F
     U -->|Selected repair and re-check| D
     T -->|Pass| H[Rehearsal and operations readiness]
-    H --> P[Deployment G4 and G5]
+    H --> Y[Slice ready for release]
+    Y -->|Release authorized G4| P[Deployment G5]
+    Y -->|Release deferred - G4-G6 pending| Z[Retain candidate and readiness evidence]
+    Z --> X[Retrospective G7]
     P --> M[Monitoring G6]
     M --> X[Retrospective G7]
-    X -->|Product changes| R
+    X -->|Refine next selected slice or selected product change| R
     P --> O[Accepted service handoff]
     O --> Q[External scheduler or alert intake]
     Q --> N[Coordinator observation or incident run]

@@ -6,6 +6,14 @@ deliverable; the pilot is its subsequent proving exercise.
 
 ## Definition set
 
+**Working-tree candidate: 0.8.0 / P68, unpromoted.** Delivery is organized around
+the thinnest demonstrable, releasable product slices across related disciplines and
+tiers. Design is just in time for the current slice; release may be deferred,
+completeness may not. See the [slice contract](templates/product-slice.md) and
+[shared rules](contracts/operating-contract.md#product-slices-the-unit-of-delivery).
+[Independent static review](docs/p68-static-review.md) and focused recheck passed;
+no new behavioral or pilot evidence is claimed.
+
 **Active definition set: v0.7.2**, published at Loren's explicit direction on
 2026-10-30. Includes P63 confirmed scope and operating limits, P21 local rehearsal
 ledger alignment, and the completed P61/P62 investigations. New runs bind v0.7.2;
@@ -16,7 +24,7 @@ P63 passed [independent static review](docs/p63-static-review.md). P21 passed
 [independent code/local-test review](docs/p21-independent-review.md): 22/22 tests
 and 2/2 subprocess persistence checks. The release binding has an additional
 focused regression check. [P61/P62](docs/p61-p62-disposition.md) found no demonstrated
-need for further definition changes. All selected backlog work is complete.
+need for further definition changes. That previously selected backlog work is complete.
 These are definition and local bookkeeping results, not production enforcement or
 end-to-end agent qualification. The earlier 0.7.1 textual score belongs to that
 release and is not a fresh evaluation of 0.7.2. No pilot work is included.
